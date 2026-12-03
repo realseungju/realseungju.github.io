@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared Brain Lite Quick Start | 처음 설치하기</title>
+  <meta name="description" content="Git과 Python 설치부터 Shared Brain Lite 저장소를 처음 내려받고 git pull로 업데이트하는 방법입니다.">
+  <link rel="canonical" href="https://realseungju.github.io/shared-brain-lite/quick-start/">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/copy.js" defer></script>
+</head>
+<body class="guide">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="site-name" href="/shared-brain-lite/">Shared Brain Lite</a>
+      <a href="https://github.com/realseungju/shared-brain-lite/blob/main/README.ko.md">GitHub 문서</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <h1>Quick Start</h1>
+      <p class="lead">AI 코딩 에이전트의 프로젝트 맥락, 작업, 세션 요약을 Git으로 공유하는 템플릿입니다.</p>
+      <p>Git과 Python을 설치하고, 저장소를 내 컴퓨터로 내려받은 뒤 업데이트하는 방법을 안내합니다.</p>
+      <nav class="guide-nav" aria-label="이 페이지에서">
+        <a href="#install">Git과 Python 설치</a>
+        <a href="#clone">처음 내려받기</a>
+        <a href="#pull">업데이트 받기</a>
+      </nav>
+    </section>
+
+    <section class="details" id="install">
+      <h2>Git과 Python 설치</h2>
+      <p>Git은 저장소를 내려받는 데 쓰고, Python 3.10 이상은 프로젝트의 도구를 실행할 때 필요합니다. 운영체제에 맞는 명령을 복사해 터미널에 붙여넣고 Enter를 누르세요.</p>
+      <div class="platforms">
+        <details open>
+          <summary>Windows</summary>
+          <p>시작 메뉴에서 <strong>PowerShell</strong>을 열고 아래 명령을 실행하세요.</p>
+          <div class="command">
+            <div class="command-bar"><span>PowerShell</span></div>
+            <pre><code>winget install --id Git.Git -e --source winget
+winget install --id Python.Python.3.13 -e --source winget</code></pre>
+          </div>
+          <p>설치가 끝나면 PowerShell을 닫았다가 다시 열고 버전을 확인하세요.</p>
+          <div class="command">
+            <div class="command-bar"><span>PowerShell</span></div>
+            <pre><code>git --version
+py -3 --version</code></pre>
+          </div>
+          <p><code>winget</code>을 사용할 수 없다면 공식 <a href="https://git-scm.com/install/windows">Git 설치 파일</a>과 <a href="https://www.python.org/downloads/windows/">Python 설치 파일</a>을 받으세요. <code>py</code>가 인식되지 않으면 <code>python --version</code>으로 확인할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>macOS</summary>
+          <p><strong>터미널</strong> 앱을 열고 명령을 실행한 뒤, 뜨는 창에서 Command Line Tools를 설치하세요. Python은 <a href="https://www.python.org/downloads/macos/">공식 macOS 설치 파일</a>로 설치합니다.</p>
+          <div class="command">
+            <div class="command-bar"><span>터미널</span></div>
+            <pre><code>xcode-select --install</code></pre>
+          </div>
+          <p>설치를 마치면 터미널을 다시 열고 버전을 확인하세요.</p>
+          <div class="command">
+            <div class="command-bar"><span>터미널</span></div>
+            <pre><code>git --version
+python3 --version</code></pre>
+          </div>
+        </details>
+        <details>
+          <summary>Ubuntu 22.04 이상</summary>
+          <p><strong>터미널</strong>을 열고 설치한 뒤 버전을 확인하세요.</p>
+          <div class="command">
+            <div class="command-bar"><span>터미널</span></div>
+            <pre><code>sudo apt update
+sudo apt install git python3
+git --version
+python3 --version</code></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="details" id="clone">
+      <h2>처음 내려받기</h2>
+      <p><code>git clone</code>은 GitHub 저장소를 내 컴퓨터에 처음 복사합니다. 아래 명령은 홈 폴더에 <code>shared-brain-lite</code> 폴더를 만들고 그 안으로 이동합니다.</p>
+          <div class="command">
+            <div class="command-bar"><span>PowerShell · 터미널</span></div>
+            <pre><code>cd "$HOME"
+git clone https://github.com/realseungju/shared-brain-lite.git
+cd shared-brain-lite
+git status</code></pre>
+          </div>
+      <p>마지막 줄이 현재 저장소 상태를 보여주면 준비가 끝났습니다. 이 폴더를 AI 도구의 작업 폴더로 열 수 있습니다.</p>
+      <p>내 기록을 GitHub에 저장하려면 <a href="https://github.com/realseungju/shared-brain-lite">프로젝트 저장소</a>에서 <strong>Use this template → Create a new repository</strong>로 내 저장소를 먼저 만드세요. 비공개 기록을 담는다면 <strong>Private</strong>을 선택하세요. 새 저장소의 <strong>Code → HTTPS</strong>에서 주소를 복사해 위의 <code>git clone</code> 줄에 있는 주소만 바꾸고, 폴더 이름은 새 저장소 이름에 맞추면 됩니다.</p>
+    </section>
+
+    <section class="details" id="pull">
+      <h2>업데이트 받기</h2>
+      <p>다음에 새 터미널을 열면 저장소 폴더로 이동하고 <code>git pull</code>을 실행하세요. <code>--ff-only</code>는 내 기록과 원격 기록이 갈라졌을 때 자동 병합 없이 멈춥니다.</p>
+          <div class="command">
+            <div class="command-bar"><span>PowerShell · 터미널</span></div>
+            <pre><code>cd "$HOME/shared-brain-lite"
+git pull --ff-only</code></pre>
+          </div>
+      <p><code>Already up to date.</code>가 나오면 최신 상태입니다. 템플릿으로 내 저장소를 만들 때 다른 이름을 썼다면 위의 폴더 경로를 그 이름에 맞추세요. 이때 <code>pull</code>은 내 GitHub 저장소의 최신 기록을 받습니다.</p>
+    </section>
+    <p class="sr-only" id="copy-status" role="status"></p>
+  </main>
+</body>
+</html>
