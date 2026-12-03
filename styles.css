@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #192427;
+  background: #f5f8f7;
+  line-height: 1.6;
+  --accent: #07594c;
+  --muted: #415653;
+  --border: #cddbd7;
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  width: min(100% - 2.5rem, 52rem);
+  margin-inline: auto;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid #2b8074;
+  outline-offset: 4px;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.9rem;
+}
+
+.site-name {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home,
+.hero {
+  padding-block: clamp(2.75rem, 8vw, 5.5rem) 2.5rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(2.65rem, 8vw, 5.5rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.15rem);
+}
+
+p,
+ol {
+  max-width: 66ch;
+}
+
+.lead {
+  margin-block: 1rem;
+  color: var(--muted);
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.primary {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary:hover {
+  background: #0b6a5a;
+}
+
+.details,
+.project {
+  border-top: 1px solid var(--border);
+  padding-block: 2rem;
+}
+
+.project {
+  margin-top: 2rem;
+}
+
+ol {
+  padding-inline-start: 1.4rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
