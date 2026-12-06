@@ -135,6 +135,141 @@ li + li {
   overflow-wrap: anywhere;
 }
 
+.first-session-steps {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.prompt-example pre {
+  font-family: inherit;
+  font-size: 1rem;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.prompt-example pre code {
+  font: inherit;
+}
+
+.startup-demo {
+  max-width: 44rem;
+  margin: 1.5rem 0 0;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.startup-demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #e8f3ee;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.startup-demo-header span,
+.startup-demo-detail {
+  display: block;
+  color: var(--muted);
+}
+
+.startup-demo-header span,
+.startup-demo-state {
+  font-size: 0.875rem;
+}
+
+.startup-demo-play {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.startup-demo-play:hover {
+  background: #0b6a5a;
+}
+
+.startup-demo-steps {
+  max-width: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+}
+
+.startup-demo-step {
+  display: grid;
+  grid-template-columns: 0.85rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.startup-demo-step::before {
+  box-sizing: border-box;
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.45rem;
+  border: 1px solid #60726e;
+  border-radius: 50%;
+}
+
+.startup-demo-step[data-state="active"] {
+  background: #edf7f3;
+}
+
+.startup-demo-step[data-state="active"]::before {
+  border: 2px solid var(--accent);
+  border-right-color: transparent;
+  animation: startup-spin 0.8s linear infinite;
+}
+
+.startup-demo-step[data-state="done"]::before {
+  content: "✓";
+  width: auto;
+  height: auto;
+  margin-top: 0;
+  border: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.startup-demo-state {
+  min-width: 3.1rem;
+  color: var(--muted);
+  text-align: end;
+}
+
+.startup-demo-step:is([data-state="active"], [data-state="done"]) .startup-demo-state {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@keyframes startup-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startup-demo-step[data-state="active"]::before {
+    animation: none;
+  }
+}
+
 .platforms {
   max-width: 44rem;
 }

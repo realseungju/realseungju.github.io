@@ -17,7 +17,7 @@ for (const block of document.querySelectorAll(".command")) {
     try {
       await navigator.clipboard.writeText(code.textContent);
       button.textContent = "복사됨";
-      status.textContent = "명령을 클립보드에 복사했습니다.";
+      status.textContent = "클립보드에 복사했습니다.";
     } catch {
       const selection = window.getSelection();
       const range = document.createRange();
@@ -25,7 +25,7 @@ for (const block of document.querySelectorAll(".command")) {
       selection.removeAllRanges();
       selection.addRange(range);
       button.textContent = "선택됨";
-      status.textContent = "선택한 명령을 Ctrl+C 또는 Command+C로 복사하세요.";
+      status.textContent = "선택한 내용을 Ctrl+C 또는 Command+C로 복사하세요.";
     }
 
     resetLabel = setTimeout(() => {

@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://realseungju.github.io/shared-brain-research/quick-start/">
   <link rel="stylesheet" href="/styles.css">
   <script src="/copy.js" defer></script>
+  <script src="/startup-demo.js" defer></script>
 </head>
 <body class="guide">
   <header class="site-header">
@@ -23,10 +24,53 @@
       <p class="lead">연구 질문, 실험 조건, 근거, 검토한 주장을 Git과 Markdown으로 기록하는 템플릿입니다.</p>
       <p>Git과 Python을 설치하고, 저장소를 내 컴퓨터로 내려받은 뒤 업데이트하는 방법을 안내합니다.</p>
       <nav class="guide-nav" aria-label="이 페이지에서">
+        <a href="#first-session">사용법</a>
         <a href="#install">Git과 Python 설치</a>
         <a href="#clone">처음 내려받기</a>
         <a href="#pull">업데이트 받기</a>
       </nav>
+    </section>
+
+    <section class="details" id="first-session">
+      <h2>사용법</h2>
+      <ol class="first-session-steps">
+        <li><a href="#clone">내려받은</a> <code>shared-brain-research</code> 폴더를 찾으세요.</li>
+        <li><a href="https://learn.chatgpt.com/docs/environments/modes">ChatGPT 데스크톱의 <strong>Codex</strong></a> 또는 <a href="https://code.claude.com/docs/en/desktop">Claude 데스크톱의 <strong>Code</strong></a>에서 이 폴더를 로컬 작업 폴더로 엽니다. 다른 코딩 앱에서도 <code>AGENTS.md</code>가 들어 있는 같은 폴더를 여세요.</li>
+        <li>새 채팅에 아래처럼 요청하세요.</li>
+      </ol>
+      <div class="command prompt-example">
+        <div class="command-bar"><span>첫 메시지 예시</span></div>
+        <pre><code>이전에 하던 실험 대시보드, 마저 개선 시작하자.</code></pre>
+      </div>
+      <figure class="startup-demo" aria-labelledby="startup-demo-title">
+        <figcaption class="startup-demo-header">
+          <div>
+            <strong id="startup-demo-title">Brain 시작 흐름</strong>
+            <span>이전 작업 기록이 있는 저장소 예시</span>
+          </div>
+          <button class="startup-demo-play" type="button" hidden>시연 재생</button>
+        </figcaption>
+        <ol class="startup-demo-steps">
+          <li class="startup-demo-step">
+            <div><strong>Brain 시작 절차</strong><span class="startup-demo-detail"><code>system/RULES.md</code>에서 저장소 운영 규칙을 읽습니다.</span></div>
+            <span class="startup-demo-state"></span>
+          </li>
+          <li class="startup-demo-step">
+            <div><strong>현재 상태 확인</strong><span class="startup-demo-detail"><code>system/context.md</code>에서 프로젝트 현황을 확인합니다.</span></div>
+            <span class="startup-demo-state"></span>
+          </li>
+          <li class="startup-demo-step">
+            <div><strong>이전 작업 찾기</strong><span class="startup-demo-detail"><code>system/sessions/index.md</code>의 마지막 몇 줄과 <code>tasks/doing/</code>의 파일명을 확인합니다.</span></div>
+            <span class="startup-demo-state"></span>
+          </li>
+          <li class="startup-demo-step">
+            <div><strong>실험 대시보드 작업 이어가기</strong><span class="startup-demo-detail">관련 작업 기록을 열고 다음 개선 항목을 확인합니다.</span></div>
+            <span class="startup-demo-state"></span>
+          </li>
+        </ol>
+        <p class="sr-only" role="status"></p>
+      </figure>
+      <p>처음 받은 템플릿이라 이어갈 기록이 없다면 “이 저장소를 초기화하고 첫 실험 계획을 기록해 줘.”라고 보내세요.</p>
     </section>
 
     <section class="details" id="install">
