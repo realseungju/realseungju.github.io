@@ -64,22 +64,42 @@
             <a class="startup-demo-reply-link" href="#demo-reply" hidden>답변 보기</a>
           </div>
         </figcaption>
+        <div class="startup-demo-record" hidden>
+          <strong>읽은 기록 예시</strong>
+          <div class="startup-demo-record-content"></div>
+        </div>
         <ol class="startup-demo-steps">
           <li class="startup-demo-step">
             <div><strong>Brain 시작 절차</strong><span class="startup-demo-detail"><code>system/RULES.md</code>에서 저장소 운영 규칙을 읽습니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">system/RULES.md</code>
+              <p>시작 순서: 현재 상태를 읽고, 최근 세션과 진행 중인 작업을 확인.</p>
+            </template>
           </li>
           <li class="startup-demo-step">
             <div><strong>현재 상태 확인</strong><span class="startup-demo-detail"><code>system/context.md</code>에서 프로젝트 현황을 확인합니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">system/context.md</code>
+              <p>웹사이트 개선 · 모바일 메뉴 점검 중</p>
+            </template>
           </li>
           <li class="startup-demo-step">
             <div><strong>이전 작업 찾기</strong><span class="startup-demo-detail"><code>system/sessions/index.md</code>의 마지막 몇 줄과 <code>tasks/doing/</code>의 파일명을 확인합니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">system/sessions/index.md</code>
+              <p>이전 세션: 좁은 화면에서 상단 메뉴가 잘리는 문제를 발견함.</p>
+            </template>
           </li>
           <li class="startup-demo-step">
             <div><strong>웹 작업 이어가기</strong><span class="startup-demo-detail">관련 작업 기록을 열고 다음 개선 항목을 확인합니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">tasks/doing/T2026-12-03-mobile-menu.md</code>
+              <p>다음 작업: 작은 화면에서 재현한 뒤 메뉴 배치를 수정하고 두 화면 크기에서 확인.</p>
+            </template>
           </li>
         </ol>
         <div class="startup-demo-reply" id="demo-reply" tabindex="-1" hidden>

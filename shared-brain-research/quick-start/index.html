@@ -64,22 +64,42 @@
             <a class="startup-demo-reply-link" href="#demo-reply" hidden>답변 보기</a>
           </div>
         </figcaption>
+        <div class="startup-demo-record" hidden>
+          <strong>읽은 기록 예시</strong>
+          <div class="startup-demo-record-content"></div>
+        </div>
         <ol class="startup-demo-steps">
           <li class="startup-demo-step">
             <div><strong>Brain 시작 절차</strong><span class="startup-demo-detail"><code>system/RULES.md</code>에서 저장소 운영 규칙을 읽습니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">system/RULES.md</code>
+              <p>시작 순서: 현재 상태를 읽고, 최근 세션과 진행 중인 작업을 확인.</p>
+            </template>
           </li>
           <li class="startup-demo-step">
             <div><strong>현재 상태 확인</strong><span class="startup-demo-detail"><code>system/context.md</code>에서 프로젝트 현황을 확인합니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">system/context.md</code>
+              <p>이미지 분류 실험 · 기준 모델 결과 정리 완료</p>
+            </template>
           </li>
           <li class="startup-demo-step">
             <div><strong>이전 작업 찾기</strong><span class="startup-demo-detail"><code>system/sessions/index.md</code>의 마지막 몇 줄과 <code>tasks/doing/</code>의 파일명을 확인합니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">system/sessions/index.md</code>
+              <p>이전 세션: 기준 모델 결과를 대시보드에 올림. 조건별 비교 표는 미완료.</p>
+            </template>
           </li>
           <li class="startup-demo-step">
             <div><strong>실험 대시보드 작업 이어가기</strong><span class="startup-demo-detail">관련 작업 기록을 열고 다음 개선 항목을 확인합니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">tasks/doing/T2026-12-03-condition-table.md</code>
+              <p>다음 작업: 결과 파일을 확인하고, 표에 실험 조건별 표본 수와 평가 지표를 추가.</p>
+            </template>
           </li>
         </ol>
         <div class="startup-demo-reply" id="demo-reply" tabindex="-1" hidden>

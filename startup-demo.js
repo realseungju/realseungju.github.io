@@ -1,6 +1,8 @@
 const startupDemo = document.querySelector(".startup-demo");
 const playButton = startupDemo.querySelector(".startup-demo-play");
 const startupSteps = Array.from(startupDemo.querySelectorAll(".startup-demo-step"));
+const recordPreview = startupDemo.querySelector(".startup-demo-record");
+const recordContent = recordPreview.querySelector(".startup-demo-record-content");
 const exampleReply = startupDemo.querySelector(".startup-demo-reply");
 const replyLink = startupDemo.querySelector(".startup-demo-reply-link");
 const announcement = startupDemo.querySelector('[role="status"]');
@@ -20,11 +22,17 @@ function setStepState(step, state) {
   }
 }
 
+function showStepRecord(step) {
+  recordContent.replaceChildren(step.querySelector("template").content.cloneNode(true));
+  recordPreview.hidden = false;
+}
+
 function resetDemo() {
   clearTimeout(timer);
   nextStep = 0;
   playing = false;
   startupSteps.forEach((step) => setStepState(step, "pending"));
+  recordPreview.hidden = true;
   exampleReply.hidden = true;
   replyLink.hidden = true;
   playButton.textContent = "시연 재생";
@@ -48,9 +56,10 @@ function advanceDemo() {
   }
   const step = startupSteps[nextStep];
   setStepState(step, "active");
+  showStepRecord(step);
   announcement.textContent = step.querySelector("strong").textContent + " 진행 중";
   nextStep++;
-  timer = setTimeout(advanceDemo, 1250);
+  timer = setTimeout(advanceDemo, 2000);
 }
 
 resetDemo();
@@ -65,6 +74,7 @@ playButton.addEventListener("click", () => {
   resetDemo();
   if (reducedMotion.matches) {
     startupSteps.forEach((step) => setStepState(step, "done"));
+    showStepRecord(startupSteps[startupSteps.length - 1]);
     finishDemo();
     return;
   }

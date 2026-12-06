@@ -218,6 +218,36 @@ li + li {
   background: #0b6a5a;
 }
 
+.startup-demo-record {
+  margin: 0.8rem 1rem 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #f1f7f4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.startup-demo-record > strong {
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.startup-demo-record-content {
+  min-block-size: 3.4rem;
+}
+
+.startup-demo-record-path {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.startup-demo-record-content p {
+  margin: 0.15rem 0 0;
+}
+
 .startup-demo-steps {
   max-width: none;
   margin: 0;
@@ -295,6 +325,10 @@ li + li {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .startup-demo-record-content > * {
+    animation: startup-reply-in 0.2s ease-out both;
+  }
+
   .startup-demo-reply:not([hidden]) {
     animation: startup-reply-in 0.25s ease-out both;
   }
