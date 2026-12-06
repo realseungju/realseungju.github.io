@@ -142,10 +142,25 @@ li + li {
 
 #first-session h3 {
   margin-block: 1.75rem 0;
+  scroll-margin-top: 1rem;
 }
 
 #first-session h3 + p {
   margin-top: 0.35rem;
+}
+
+.project-import-prompt {
+  max-width: 44rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.project-import-prompt summary {
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .prompt-example pre {

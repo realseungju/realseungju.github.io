@@ -25,6 +25,7 @@
       <p>Git과 Python을 설치하고, 저장소를 내 컴퓨터로 내려받은 뒤 업데이트하는 방법을 안내합니다.</p>
       <nav class="guide-nav" aria-label="이 페이지에서">
         <a href="#first-session">사용법</a>
+        <a href="#connect-project">기존 프로젝트 연결</a>
         <a href="#install">Git과 Python 설치</a>
         <a href="#clone">처음 내려받기</a>
         <a href="#pull">업데이트 받기</a>
@@ -40,14 +41,37 @@
       </ol>
 
       <h3>처음 시작</h3>
-      <p>새로 받은 템플릿을 처음 열었다면 아래 요청으로 시작하세요.</p>
+      <p>새 프로젝트를 시작한다면 아래 요청을 써보세요.</p>
       <div class="command prompt-example">
         <div class="command-bar"><span>첫 요청 예시</span></div>
         <pre><code>이 저장소의 운영 지침을 읽고 웹사이트 개선 프로젝트를 시작해 줘. 현재 상태를 정리하고, 모바일 메뉴 점검을 첫 할 일로 기록해 줘.</code></pre>
       </div>
       <p><code>system/context.md</code>와 첫 할 일이 생겼는지 확인하세요.</p>
 
-      <h3>이어서 작업</h3>
+      <h3 id="connect-project">기존 프로젝트 연결하기</h3>
+      <p>이미 작업 중인 프로젝트가 있다면 Shared Brain을 작업 폴더로 열고, AI가 기존 프로젝트 폴더도 읽을 수 있게 추가하세요. 원본은 그 폴더에 두고, Shared Brain에는 진행 상황과 다음 할 일을 남깁니다.</p>
+      <details class="project-import-prompt">
+        <summary>연결 프롬프트 보기</summary>
+        <p>복사한 뒤 <code>[폴더 경로]</code>를 내 프로젝트 위치로 바꾸고, 이어갈 일이 정해져 있다면 함께 적으세요.</p>
+        <div class="command prompt-example">
+          <div class="command-bar"><span>기존 프로젝트 연결 요청</span></div>
+          <pre><code>내 기존 프로젝트를 이 Shared Brain에 연결해 줘.
+
+기존 프로젝트 폴더: [폴더 경로]
+이어갈 작업: [정해져 있으면 입력]
+
+먼저 Shared Brain의 시작 절차를 따라줘. 기존 프로젝트의 README, 진행 기록, 관련 최근 커밋을 확인하고, 내가 덧붙인 메모가 있다면 같이 참고해 줘.
+
+프로젝트의 목적, 현재 상태, 남은 일, 원본 위치를 system/context.md에 짧게 정리해 줘. 중요한 결정은 근거 문서나 커밋을 링크하고, 확인이 필요한 내용은 그렇게 표시해 줘.
+
+이어갈 일이 명확하면 저장소 규칙에 따라 첫 할 일로 기록해 줘. 이미 등록된 프로젝트나 할 일이 있다면 기존 기록을 갱신해 줘.
+
+이번 작업은 Shared Brain 기록을 갱신하는 데까지 해 줘. 끝나면 바꾼 파일과 새 채팅에서 바로 이어갈 수 있는 요청 한 문장을 알려줘.</code></pre>
+        </div>
+        <p>기록을 마쳤다면 새 채팅에서 <a href="#resume-work">이어서 작업</a>을 시도해 보세요.</p>
+      </details>
+
+      <h3 id="resume-work">이어서 작업</h3>
       <p>이전 작업을 저장소에 기록해 두었다면 새 채팅에서도 이어갈 수 있습니다.</p>
       <div class="command prompt-example">
         <div class="command-bar"><span>이어가기 요청 예시</span></div>
