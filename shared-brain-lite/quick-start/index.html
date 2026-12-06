@@ -36,10 +36,21 @@
       <ol class="first-session-steps">
         <li><a href="#clone">내려받은</a> <code>shared-brain-lite</code> 폴더를 찾으세요.</li>
         <li><a href="https://learn.chatgpt.com/docs/environments/modes">ChatGPT 데스크톱의 <strong>Codex</strong></a> 또는 <a href="https://code.claude.com/docs/en/desktop">Claude 데스크톱의 <strong>Code</strong></a>에서 이 폴더를 로컬 작업 폴더로 엽니다. 다른 코딩 앱에서도 <code>AGENTS.md</code>가 들어 있는 같은 폴더를 여세요.</li>
-        <li>새 채팅에 아래처럼 요청하세요.</li>
+        <li>새 채팅에 내 상황에 맞는 요청을 복사해 보내세요.</li>
       </ol>
+
+      <h3>처음 시작</h3>
+      <p>새로 받은 템플릿을 처음 열었다면 아래 요청으로 시작하세요.</p>
       <div class="command prompt-example">
-        <div class="command-bar"><span>첫 메시지 예시</span></div>
+        <div class="command-bar"><span>첫 요청 예시</span></div>
+        <pre><code>이 저장소의 운영 지침을 읽고 웹사이트 개선 프로젝트를 시작해 줘. 현재 상태를 정리하고, 모바일 메뉴 점검을 첫 할 일로 기록해 줘.</code></pre>
+      </div>
+      <p><code>system/context.md</code>와 첫 할 일이 생겼는지 확인하세요.</p>
+
+      <h3>이어서 작업</h3>
+      <p>이전 작업을 저장소에 기록해 두었다면 새 채팅에서도 이어갈 수 있습니다.</p>
+      <div class="command prompt-example">
+        <div class="command-bar"><span>이어가기 요청 예시</span></div>
         <pre><code>이전에 하던 웹 작업, 마저 개선 시작하자.</code></pre>
       </div>
       <figure class="startup-demo" aria-labelledby="startup-demo-title">
@@ -48,7 +59,10 @@
             <strong id="startup-demo-title">Brain 시작 흐름</strong>
             <span>이전 작업 기록이 있는 저장소 예시</span>
           </div>
-          <button class="startup-demo-play" type="button" hidden>시연 재생</button>
+          <div class="startup-demo-actions">
+            <button class="startup-demo-play" type="button" hidden>시연 재생</button>
+            <a class="startup-demo-reply-link" href="#demo-reply" hidden>답변 보기</a>
+          </div>
         </figcaption>
         <ol class="startup-demo-steps">
           <li class="startup-demo-step">
@@ -68,14 +82,13 @@
             <span class="startup-demo-state"></span>
           </li>
         </ol>
-        <div class="startup-demo-reply" hidden>
+        <div class="startup-demo-reply" id="demo-reply" tabindex="-1" hidden>
           <strong>AI 답변 예시</strong>
           <p>이전 세션 기록을 확인했어요. <strong>모바일에서 상단 메뉴가 잘리는 문제</strong>가 남아 있네요.</p>
           <p>먼저 좁은 화면에서 문제를 재현한 뒤, 메뉴 배치를 고치고 모바일과 데스크톱에서 다시 확인하겠습니다.</p>
         </div>
         <p class="sr-only" role="status"></p>
       </figure>
-      <p>처음 받은 템플릿이라 이어갈 기록이 없다면 “이 저장소를 초기화하고 웹 개선을 첫 할 일로 기록해 줘.”라고 보내세요.</p>
     </section>
 
     <section class="details" id="install">
