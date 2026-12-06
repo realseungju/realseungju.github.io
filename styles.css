@@ -258,6 +258,35 @@ li + li {
   font-weight: 700;
 }
 
+.startup-demo-reply {
+  margin: 0.5rem 1rem 1rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #e8f3ee;
+}
+
+.startup-demo-reply > strong {
+  color: var(--accent);
+}
+
+.startup-demo-reply p {
+  margin-block: 0.45rem 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .startup-demo-reply:not([hidden]) {
+    animation: startup-reply-in 0.25s ease-out both;
+  }
+}
+
+@keyframes startup-reply-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+}
+
 @keyframes startup-spin {
   to {
     transform: rotate(1turn);

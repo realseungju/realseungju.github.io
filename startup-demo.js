@@ -1,6 +1,7 @@
 const startupDemo = document.querySelector(".startup-demo");
 const playButton = startupDemo.querySelector(".startup-demo-play");
 const startupSteps = Array.from(startupDemo.querySelectorAll(".startup-demo-step"));
+const exampleReply = startupDemo.querySelector(".startup-demo-reply");
 const announcement = startupDemo.querySelector('[role="status"]');
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const stepLabels = { pending: "대기", active: "진행 중", done: "완료" };
@@ -23,13 +24,15 @@ function resetDemo() {
   nextStep = 0;
   playing = false;
   startupSteps.forEach((step) => setStepState(step, "pending"));
+  exampleReply.hidden = true;
   playButton.textContent = "시연 재생";
 }
 
 function finishDemo() {
   playing = false;
   playButton.textContent = "다시 재생";
-  announcement.textContent = "시연을 마쳤습니다.";
+  exampleReply.hidden = false;
+  announcement.textContent = "시연을 마쳤습니다. 아래에 AI 답변 예시가 표시됩니다.";
 }
 
 function advanceDemo() {
