@@ -25,6 +25,7 @@
       <p>Git과 Python을 설치하고, 저장소를 내 컴퓨터로 내려받은 뒤 업데이트하는 방법을 안내합니다.</p>
       <nav class="guide-nav" aria-label="이 페이지에서">
         <a href="#first-session">사용법</a>
+        <a href="#connect-project">기존 프로젝트 연결</a>
         <a href="#install">Git과 Python 설치</a>
         <a href="#clone">처음 내려받기</a>
         <a href="#pull">업데이트 받기</a>
@@ -36,10 +37,46 @@
       <ol class="first-session-steps">
         <li><a href="#clone">내려받은</a> <code>shared-brain-research</code> 폴더를 찾으세요.</li>
         <li><a href="https://learn.chatgpt.com/docs/environments/modes">ChatGPT 데스크톱의 <strong>Codex</strong></a> 또는 <a href="https://code.claude.com/docs/en/desktop">Claude 데스크톱의 <strong>Code</strong></a>에서 이 폴더를 로컬 작업 폴더로 엽니다. 다른 코딩 앱에서도 <code>AGENTS.md</code>가 들어 있는 같은 폴더를 여세요.</li>
-        <li>새 채팅에 아래처럼 요청하세요.</li>
+        <li>새 채팅에 내 상황에 맞는 요청을 복사해 보내세요.</li>
       </ol>
+
+      <h3>처음 시작</h3>
+      <p>새 프로젝트를 시작한다면 아래 요청을 써보세요.</p>
       <div class="command prompt-example">
-        <div class="command-bar"><span>첫 메시지 예시</span></div>
+        <div class="command-bar"><span>첫 요청 예시</span></div>
+        <pre><code>이 저장소의 운영 지침을 읽고 이미지 분류 연구를 시작해 줘. 현재 상태를 정리하고, 기준 모델을 비교할 첫 실험을 계획 상태로 기록해 줘.</code></pre>
+      </div>
+      <p><code>system/context.md</code>와 첫 실험 계획이 생겼는지 확인하세요.</p>
+
+      <h3 id="connect-project">기존 프로젝트 연결하기</h3>
+      <p>이미 작업 중인 프로젝트가 있다면 Shared Brain을 작업 폴더로 열고, AI가 기존 프로젝트 폴더도 읽을 수 있게 추가하세요. 원본은 그 폴더에 두고, Shared Brain에는 진행 상황과 다음 할 일을 남깁니다.</p>
+      <details class="project-import-prompt">
+        <summary>연결 프롬프트 보기</summary>
+        <p>복사한 뒤 <code>[폴더 경로]</code>를 내 프로젝트 위치로 바꾸고, 이어갈 일이 정해져 있다면 함께 적으세요.</p>
+        <div class="command prompt-example">
+          <div class="command-bar"><span>기존 프로젝트 연결 요청</span></div>
+          <pre><code>내 기존 프로젝트를 이 Shared Brain에 연결해 줘.
+
+기존 프로젝트 폴더: [폴더 경로]
+이어갈 작업: [정해져 있으면 입력]
+
+먼저 Shared Brain의 시작 절차를 따라줘. 기존 프로젝트의 README, 진행 기록, 관련 최근 커밋을 확인하고, 내가 덧붙인 메모가 있다면 같이 참고해 줘.
+
+프로젝트의 목적, 현재 상태, 남은 일, 원본 위치를 system/context.md에 짧게 정리해 줘. 중요한 결정은 근거 문서나 커밋을 링크하고, 확인이 필요한 내용은 그렇게 표시해 줘.
+
+연구 질문과 실험 현황은 research/ 아래 프로젝트 기록에 정리해 줘. 기존 실험 결과는 확인 가능한 근거에 연결해 줘.
+
+이어갈 일이 명확하면 저장소 규칙에 따라 첫 할 일로 기록해 줘. 이미 등록된 프로젝트나 할 일이 있다면 기존 기록을 갱신해 줘.
+
+이번 작업은 Shared Brain 기록을 갱신하는 데까지 해 줘. 끝나면 바꾼 파일과 새 채팅에서 바로 이어갈 수 있는 요청 한 문장을 알려줘.</code></pre>
+        </div>
+        <p>기록을 마쳤다면 새 채팅에서 <a href="#resume-work">이어서 작업</a>을 시도해 보세요.</p>
+      </details>
+
+      <h3 id="resume-work">이어서 작업</h3>
+      <p>이전 작업을 저장소에 기록해 두었다면 새 채팅에서도 이어갈 수 있습니다.</p>
+      <div class="command prompt-example">
+        <div class="command-bar"><span>이어가기 요청 예시</span></div>
         <pre><code>이전에 하던 실험 대시보드, 마저 개선 시작하자.</code></pre>
       </div>
       <figure class="startup-demo" aria-labelledby="startup-demo-title">
@@ -48,34 +85,56 @@
             <strong id="startup-demo-title">Brain 시작 흐름</strong>
             <span>이전 작업 기록이 있는 저장소 예시</span>
           </div>
-          <button class="startup-demo-play" type="button" hidden>시연 재생</button>
+          <div class="startup-demo-actions">
+            <button class="startup-demo-play" type="button" hidden>시연 재생</button>
+            <a class="startup-demo-reply-link" href="#demo-reply" hidden>답변 보기</a>
+          </div>
         </figcaption>
+        <div class="startup-demo-record" hidden>
+          <strong>읽은 기록 예시</strong>
+          <div class="startup-demo-record-content"></div>
+        </div>
         <ol class="startup-demo-steps">
           <li class="startup-demo-step">
             <div><strong>Brain 시작 절차</strong><span class="startup-demo-detail"><code>system/RULES.md</code>에서 저장소 운영 규칙을 읽습니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">system/RULES.md</code>
+              <p>시작 순서: 현재 상태를 읽고, 최근 세션과 진행 중인 작업을 확인.</p>
+            </template>
           </li>
           <li class="startup-demo-step">
             <div><strong>현재 상태 확인</strong><span class="startup-demo-detail"><code>system/context.md</code>에서 프로젝트 현황을 확인합니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">system/context.md</code>
+              <p>이미지 분류 실험 · 기준 모델 결과 정리 완료</p>
+            </template>
           </li>
           <li class="startup-demo-step">
             <div><strong>이전 작업 찾기</strong><span class="startup-demo-detail"><code>system/sessions/index.md</code>의 마지막 몇 줄과 <code>tasks/doing/</code>의 파일명을 확인합니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">system/sessions/index.md</code>
+              <p>이전 세션: 기준 모델 결과를 대시보드에 올림. 조건별 비교 표는 미완료.</p>
+            </template>
           </li>
           <li class="startup-demo-step">
             <div><strong>실험 대시보드 작업 이어가기</strong><span class="startup-demo-detail">관련 작업 기록을 열고 다음 개선 항목을 확인합니다.</span></div>
             <span class="startup-demo-state"></span>
+            <template>
+              <code class="startup-demo-record-path">tasks/doing/T2026-12-03-condition-table.md</code>
+              <p>다음 작업: 결과 파일을 확인하고, 표에 실험 조건별 표본 수와 평가 지표를 추가.</p>
+            </template>
           </li>
         </ol>
-        <div class="startup-demo-reply" hidden>
+        <div class="startup-demo-reply" id="demo-reply" tabindex="-1" hidden>
           <strong>AI 답변 예시</strong>
           <p>이전 세션 기록을 확인했어요. 대시보드에 기준 모델 결과는 있고, <strong>실험 조건별 비교 표</strong>가 남아 있네요.</p>
           <p>저장된 실험 결과를 확인한 뒤, 조건별 표에 표본 수와 평가 지표를 함께 표시하겠습니다.</p>
         </div>
         <p class="sr-only" role="status"></p>
       </figure>
-      <p>처음 받은 템플릿이라 이어갈 기록이 없다면 “이 저장소를 초기화하고 첫 실험 계획을 기록해 줘.”라고 보내세요.</p>
     </section>
 
     <section class="details" id="install">
